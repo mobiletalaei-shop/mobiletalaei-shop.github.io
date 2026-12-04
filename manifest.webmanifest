@@ -1,0 +1,34 @@
+{
+  "background_color": "#121926",
+  "description": "فروشگاه موبایل طلایی پره‌سر — فروش گوشی و لوازم جانبی، تعمیرات تخصصی و خرید اقساطی.",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "lang": "fa",
+  "name": "موبایل طلایی — فروشگاه موبایل پره‌سر",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "موبایل طلایی",
+  "start_url": "/",
+  "theme_color": "#121926"
+}

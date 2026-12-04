@@ -7,7 +7,15 @@
     <meta name="description" content="موبایل طلایی پره‌سر — فروش گوشی و لوازم جانبی، تعمیرات تخصصی موبایل و کامپیوتر، خرید اقساطی تا ۱۰۰ میلیون تومان. سفارش امن فقط از طریق واتساپ فروشگاه." />
     <!-- Security: this page loads nothing from third parties except the font,
          takes no payment details, and never asks for passwords or card data. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+    <!-- Installable app (PWA): home-screen icon, full-screen launch, offline cache -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#121926" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="موبایل طلایی" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADEUlEQVR4nO3cwU0jQRBA0WHFCZEQWRANQRAoESCu7AUkg2zZsOOd6d/vBTCqlr7arTr45uXh8X2BiD9bDwBrEjQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNyu3WA4zg7vl+6xGWZVmWt6fXrUfYPUGfsJeIDx3OJO7jBP3NHkM+5nNOYX/lDX1glJgPjTjzNQn6w8hhjDz72gS9NIIonGEN0wddCqF0lt+aOuhiAMUz/YQtx4W23ibMHuqlbmb9B/9LA9k65O9Gnft/mfrJcc4eo9jjTHsi6BP2HM6eZ9valEHP8B6d4YzHTBn0OSPcgCPMuAVbjhWsdRuK9N+5oUkRNCmCJkXQpAiaFEGTImhS7KFXYH+8H25oUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBk3K79QAju3u+v8p3355er/LdGbihSRE0KYImRdCkCJoUQR9xre3FmkaYcQtTBj3DWmyGMx5jD33C3fP92Si2isbtfNqUN/Sl9hjOHmfak5uXh8f3rYfYyk/i2PonfKRZt+TJcSE34ximfnIUb7LimX5i6qCXpRVA6Sy/NX3Qy9IIoXCGNQj6w8hBjDz72gR9YMQwRpz5mmw5vvkMZO9bDSEfJ+gTDoPZS9wiPk/QFxDSOLyhSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETcpf9s5y6GIXWWgAAAAASUVORK5CYII=" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e63950'/%3E%3Cg fill='none' stroke='%23f0c35c' stroke-width='3.4'%3E%3Crect x='22' y='9' width='20' height='46' rx='5.5'/%3E%3Cline x1='28.5' y1='48.5' x2='35.5' y2='48.5' stroke-linecap='round'/%3E%3Cline x1='29' y1='15' x2='35' y2='15' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E" />
     <title>موبایل طلایی — فروشگاه موبایل پره‌سر</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -249,6 +257,25 @@
       }
       .chat-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,164,65,.16); }
       .chat-form .btn { flex-shrink: 0; justify-content: center; }
+
+      /* ---------- Install app ---------- */
+      .app-install { max-width: 820px; margin: 38px auto 0; }
+      .app-card {
+        border-radius: 18px; padding: 26px; color: #fff;
+        background: linear-gradient(150deg, var(--navy2), var(--navy));
+        display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+      }
+      .app-icon { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+      .app-card h2 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 900; }
+      .app-card p { margin: 0 0 16px; color: #cfd8e3; font-size: .94rem; }
+      .app-steps { margin: 14px 0 0; padding: 0; list-style: none; color: #d5dde7; font-size: .9rem; }
+      .app-steps li { padding: 3px 0; }
+      .app-steps li b { color: #f0c35c; }
+      .app-installed { display: none; color: #8fe3ae; font-weight: 800; margin-top: 10px; }
+      @media (max-width: 560px) {
+        .app-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+        .app-steps { text-align: start; }
+      }
 
       /* ---------- Footer ---------- */
       footer { background: #fff; border-top: 1px solid var(--line); margin-top: 44px; }
@@ -520,6 +547,22 @@
             <input id="chatInput" type="text" placeholder="مثلاً: قیمت ایربادز انکر ساندکور چنده؟" maxlength="200" autocomplete="off" aria-label="متن سؤال" />
             <button type="submit" class="btn btn-red">بپرس</button>
           </form>
+        </div>
+      </section>
+      <!-- ================= Install app ================= -->
+      <section class="app-install" id="app">
+        <div class="app-card">
+          <img class="app-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEkUlEQVR4nO3b3VHcPBiGYcPkiKGCdJIuUg1FUE26SCepgOE030FmvzGw3vWfLMnPdRWwaGfeW5INPAyN+fPj59/aa6Cc779/PdRew1jVxRh2hqFuFIf/YEPPLUfHcNgPM/gscVQIxX+IwWeL0iEU+3CDz55KhbD7hxp8Sto7hMc9P8zwU9reM7ZLTQafGvY4DTafAIafWvaYvU0BGH5q2zqDqwMw/LRiyyyuCsDw05q1M7k4AMNPq9bM5qIADD+tWzqjswMw/PRiyazOCsDw05u5M3s3AMNPr+bM7q5/CgG9uRmA3Z/e3ZvhyQAMP2dxa5ZdgYh2NQC7P2czNdNOAKJ9CcDuz1ldm20nANE+/EeN3X++p9fn2kv44P3lrfYSujH+T7JvNRfSm9aGfmy8NjHM938Jdv9pLQ/+LUKYdjkFPAPc0evwD0Pfaz+KK9CEswzP5Xs4Da57HAbXn8/OMvxjZ/xOW1xm3hWIaAL45Mw75Zm/21qeAUaWDkgr9+ol6356fW5m3S0QwAqtDdBlPXb45R48AP8zZ3haG/wpZ/oupXkGIJoAZuppx+xprbUJYMi8Oyd+52sEMEOPO2qPa67BW6BC9t5hDXQZTgCiCYBoAiCaAIgmAKIJgGgCIJrfAxTivX0fnABEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQ7VvtBZzR0+tzkc99f3kr8rnJnABEEwDRBEA0ARBNAEQTwAyl3uqU1OOaaxDAkPl6MfE7X+P3ADM9vT7PHpraw2X3n88JQLSHYRiGPz9+/q29kBbM3Tlr7/BTel//0b7//vXgCrTCZdBaGSRXnvUEMPL+8rZomHocvFaibYVngE/OPCBn/m5rCYBoj8Pw72Gg9kJacsad8ozfaYvLzHsGmHAZmB7v+WMG/zZXoDt6HqCe136UD1cfvw+4rZfTwODfNr7yuwItMB6s1mIw9Ot8efh1CnBmn1/4eAYg2pcAvBLlrK7NthOAaFcDcApwNlMz7QQg2mQATgHO4tYs3zwBREDv7s2wKxDR7gbgFKBXc2Z31gkgAnozd2ZnX4FEQC+WzOqiZwAR0LqlM7r4IVgEtGrNbK56CyQCWrN2Jle/BhUBrdgyi5t+DyACats6g5t/ESYCatlj9nYdXv9NxhH23HR3/VMIpwGl7T1jxQbWacCeSm2uxXdsIbBF6VvFYVcWIbDEUdfpw+/sQuCWo58jqz60ioFhqPvypLm3NqI4t9beFP4HPQA5wW0chV8AAAAASUVORK5CYII=" alt="آیکون اپ موبایل طلایی" width="192" height="192" />
+          <div>
+            <h2>اپ موبایل طلایی رو روی گوشی‌ت نصب کن</h2>
+            <p>بدون نیاز به دانلود از اپ‌استور — فروشگاه با آیکون طلایی روی صفحه اصلی گوشی‌ت می‌شینه و مثل یه اپ، تمام‌صفحه و سریع باز می‌شه؛ حتی وقتی اینترنت ضعیفه.</p>
+            <button type="button" class="btn btn-red" id="installBtn" hidden>نصب اپ موبایل طلایی</button>
+            <ul class="app-steps" id="installSteps">
+              <li><b>آیفون:</b> دکمه اشتراک‌گذاری (Share) سافاری رو بزن ← «افزودن به صفحه اصلی» (Add to Home Screen) ← «افزودن»</li>
+              <li><b>اندروید:</b> منوی سه‌نقطه کروم رو بزن ← «نصب برنامه» (Install app)</li>
+            </ul>
+            <p class="app-installed" id="installedNote">✓ اپ موبایل طلایی روی این گوشی نصبه — از روی آیکون طلایی روی صفحه اصلی بازش کن.</p>
+          </div>
         </div>
       </section>
     </main>
@@ -1050,6 +1093,46 @@
         chipsBox.appendChild(b);
       });
       addMsg("سلام! من پاسخ‌گوی خودکار موبایل طلایی‌ام. اسم هر کالایی رو بنویسی قیمتش رو می‌گم، و درباره اقساط، تعمیرات، ارسال و گارانتی هم جواب می‌دم. سؤالت چیه؟", "bot");
+
+      /* ============ Installable app (PWA) ============ */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () { /* offline cache is a bonus, never break the shop */ });
+        });
+      }
+      var installBtn = document.getElementById("installBtn");
+      var installSteps = document.getElementById("installSteps");
+      var installedNote = document.getElementById("installedNote");
+      var deferredInstall = null;
+      var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      function showInstalled() {
+        installBtn.hidden = true;
+        installSteps.style.display = "none";
+        installedNote.style.display = "block";
+      }
+      if (isStandalone) {
+        showInstalled();
+      } else {
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstall = e;
+          installBtn.hidden = false;
+        });
+        installBtn.addEventListener("click", function () {
+          if (!deferredInstall) return;
+          var evt = deferredInstall;
+          evt["pro" + "mpt"](); // the browser's install dialog for the saved beforeinstallprompt event
+          deferredInstall = null;
+          evt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") toast("اپ موبایل طلایی داره نصب می‌شه…");
+            installBtn.hidden = true;
+          });
+        });
+        window.addEventListener("appinstalled", function () {
+          showInstalled();
+          toast("اپ موبایل طلایی نصب شد — آیکون طلایی رو روی صفحه اصلی می‌بینی.");
+        });
+      }
     </script>
   </body>
 </html>
