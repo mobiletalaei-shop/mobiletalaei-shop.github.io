@@ -46,6 +46,8 @@
       button { cursor: pointer; }
       img { max-width: 100%; }
       .wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+      /* Phone numbers: keep digit groups in left-to-right order inside RTL text */
+      .ltr-num { direction: ltr; unicode-bidi: isolate; }
 
       /* ---------- Header ---------- */
       .topbar {
@@ -533,7 +535,7 @@
           <div>
             <h4>تماس با ما</h4>
             <ul>
-              <li>📞 <a href="tel:+989113823136" dir="ltr">۰۹۱۱ ۳۸۲ ۳۱۳۶</a> (احمد طلایی)</li>
+              <li>📞 <a href="tel:+989113823136" dir="ltr" class="ltr-num">۰۹۱۱ ۳۸۲ ۳۱۳۶</a> (احمد طلایی)</li>
               <li>💬 واتساپ: <a id="footWa" href="#" target="_blank" rel="noopener noreferrer">ارسال پیام</a></li>
               <li>📷 اینستاگرام: <a href="https://www.instagram.com/mobiletalaei" target="_blank" rel="noopener noreferrer" dir="ltr">@mobiletalaei</a></li>
             </ul>
@@ -549,7 +551,7 @@
         </div>
         <div class="secure-strip">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><strong>خرید امن:</strong> سفارش‌ها فقط از طریق واتساپ رسمی فروشگاه (۰۹۱۱ ۳۸۲ ۳۱۳۶) ثبت می‌شن. این وب‌سایت هیچ درگاه پرداخت آنلاینی نداره و هرگز شماره کارت یا رمز پویا از شما نمی‌خواد؛ اگر صفحه‌ای با نام فروشگاه چنین چیزی خواست، جعلیه — به ما خبر بدید.</span>
+          <span><strong>خرید امن:</strong> سفارش‌ها فقط از طریق واتساپ رسمی فروشگاه (<span class="ltr-num">۰۹۱۱ ۳۸۲ ۳۱۳۶</span>) ثبت می‌شن. این وب‌سایت هیچ درگاه پرداخت آنلاینی نداره و هرگز شماره کارت یا رمز پویا از شما نمی‌خواد؛ اگر صفحه‌ای با نام فروشگاه چنین چیزی خواست، جعلیه — به ما خبر بدید.</span>
         </div>
         <p class="copyright">موبایل طلایی — پره‌سر، گیلان</p>
       </div>
@@ -1000,7 +1002,7 @@
           return;
         }
         if (has("شماره", "تماس", "تلفن", "آدرس", "کجایید", "کجا هستید", "اینستا", "موبایل طلایی کجاست")) {
-          botSay("فروشگاه موبایل طلایی در پره‌سر، استان گیلانه. شماره تماس و واتساپ: ۰۹۱۱ ۳۸۲ ۳۱۳۶ (احمد طلایی) و اینستاگرام ما @mobiletalaei هست.",
+          botSay("فروشگاه موبایل طلایی در پره‌سر، استان گیلانه. شماره تماس و واتساپ: \u2066۰۹۱۱ ۳۸۲ ۳۱۳۶\u2069 (احمد طلایی) و اینستاگرام ما @mobiletalaei هست.",
                  "سلام موبایل طلایی، سؤال داشتم.");
           return;
         }
@@ -1009,7 +1011,7 @@
           return;
         }
         if (has("ساعت کاری", "باز هستید", "کی باز", "ساعت باز")) {
-          botSay("ساعت کاری فروشگاه رو می‌تونی تلفنی یا در واتساپ بپرسی تا دقیق بگیم: ۰۹۱۱ ۳۸۲ ۳۱۳۶.",
+          botSay("ساعت کاری فروشگاه رو می‌تونی تلفنی یا در واتساپ بپرسی تا دقیق بگیم: \u2066۰۹۱۱ ۳۸۲ ۳۱۳۶\u2069.",
                  "سلام موبایل طلایی، ساعت کاری فروشگاه رو می‌خواستم بدونم.");
           return;
         }
