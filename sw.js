@@ -1,5 +1,5 @@
-const CACHE = 'mobiletalaei-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const CACHE = 'mobiletalaei-v5';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './icon-512.png', './icon-maskable-512.png', './fonts/vazirmatn-400.woff2', './fonts/vazirmatn-500.woff2', './fonts/vazirmatn-700.woff2', './fonts/vazirmatn-800.woff2', './fonts/vazirmatn-900.woff2'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
